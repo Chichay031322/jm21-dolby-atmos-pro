@@ -1,0 +1,52 @@
+name: Build Magisk Dolby Atmos Module
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required Magisk files
+        run: |
+          test -f module.prop
+          test -f customize.sh
+          test -f post-fs-data.sh
+          test -f service.sh
+          test -f sepolicy.rule
+          test -f META-INF/com/google/android/update-binary
+          test -f META-INF/com/google/android/updater-script
+
+      - name: Check Dolby binaries status
+        run: |
+          echo "Checking for extracted Snapdragon 680 / Android 13 Dolby binaries..."
+          find system -type f || true
+
+      - name: Package Magisk Module ZIP
+        run: |
+          VERSION=$(grep "^version=" module.prop | cut -d'=' -f2)
+          ZIP_NAME="FiiO-JM21-DolbyAtmos-DAX3-Pro-${VERSION}.zip"
+          zip -r "$ZIP_NAME" \
+            META-INF \
+            system \
+            customize.sh \
+            module.prop \
+            post-fs-data.sh \
+            sepolicy.rule \
+            service.sh \
+            system.prop
+          echo "ZIP_NAME=$ZIP_NAME" >> $GITHUB_ENV
+
+      - name: Upload Magisk ZIP Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FiiO-JM21-DolbyAtmos-Magisk-Module
+          path: ${{ env.ZIP_NAME }}
