@@ -1,0 +1,6 @@
+id=fiio_jm21_dolby_atmos_pro
+name=Dolby Atmos DAX3 Pro for FiiO JM21
+version=v1.0.0
+versionCode=100
+author=Chichay031322
+description=Full-featured Dolby Atmos (DAX3 UI + DMS 2.0 HIDL service + 10-band EQ) tailored for FiiO JM21 (Snapdragon 680 / Android 13).
