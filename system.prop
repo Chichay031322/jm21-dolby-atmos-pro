@@ -1,0 +1,4 @@
+ro.vendor.dolby.dax.version=DAX3_3.6.0.12_r1
+vendor.audio.dolby.ds2.enabled=true
+vendor.audio.dolby.ds2.hardbypass=false
+ro.vendor.audio.sfx.independentequalizer=true
